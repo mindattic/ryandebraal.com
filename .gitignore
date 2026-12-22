@@ -1,4 +1,14 @@
-﻿settings.json.claude/quicksave.md
-
-# Build output / IDE / editor state (never commit)
+# OS and editor state
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.user
 .vs/
+
+# Agent session transcripts (/quicksave)
+.claude/quicksave.md*
+
+# FTP deploy credentials: never commit. Deploys read them from MindAttic.Deploy.
+/settings.json
+
