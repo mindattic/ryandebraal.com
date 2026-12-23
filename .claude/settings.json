@@ -10,7 +10,7 @@
                     {
                         "type": "command",
                         "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"D:/Projects/MindAttic/ryandebraal.com/.claude/hooks/inject-digest.ps1\"",
-                        "timeout": 10000
+                        "timeout": 300
                     }
                 ]
             }
@@ -20,7 +20,8 @@
                 "hooks": [
                     {
                         "type": "command",
-                        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.claude/hooks/quickload-on-do.ps1\""
+                        "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${CLAUDE_PROJECT_DIR}/.claude/hooks/quickload-on-do.ps1\"",
+                        "timeout": 300
                     }
                 ]
             }
