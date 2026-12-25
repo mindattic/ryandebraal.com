@@ -151,7 +151,6 @@ No per-project `deploy.ps1`, `deploy.bat` or `settings.json`: deploy is centrali
 ryandebraal.com/
 ├── index.htm              The entire hand-authored page (assets are hosted in MindAttic.Components)
 ├── README.md              This file
-├── README.htm             Generated from README.md by tools/build-readme.ps1
 ├── AGENTS.md              Project agent entrypoint
 ├── CLAUDE.md              Provider forwarder to the MindAttic agent standard
 ├── docs/
@@ -163,8 +162,7 @@ ryandebraal.com/
 │   └── rfc/
 │       └── 0001-in-browser-smoke-harness.md
 ├── tools/
-│   ├── codex.ps1          Codex doctor and digest tool
-│   └── build-readme.ps1   Regenerates README.htm (thin wrapper, see below)
+│   └── codex.ps1          Codex doctor and digest tool
 └── .claude/
     ├── settings.json, settings.local.json, launch.json, statusline.ps1
     ├── commands/          deploy.md, quicksave.md, quickload.md
@@ -177,15 +175,12 @@ ryandebraal.com/
 | Script | Purpose |
 |---|---|
 | `tools/codex.ps1` | Codex CLI for this site. `doctor` validates the `docs/` canon (front-matter, IDs, cross-references, cited tests and paths, digest freshness) and exits non-zero on any hard error. `digest` regenerates `docs/BIBLE.digest.md` from BIBLE §1, §3, §5 and §9 plus a status index and any pending decisions. Pure Windows PowerShell 5.1, no external modules. |
-| `tools/build-readme.ps1` | Thin wrapper that regenerates `README.htm` from `README.md` by delegating to the shared engine at `../codex-standard/build-readme.ps1` (workspace root, outside this repo). Every MindAttic repo carries an identical wrapper, so all `README.htm` files share one engine. |
-
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 doctor
 powershell -NoProfile -ExecutionPolicy Bypass -File tools\codex.ps1 digest
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\build-readme.ps1
 ```
 
-`doctor` must exit 0 after any change under `docs/`. `README.htm` is a generated, developer-facing rendering of this file and is unrelated to the site's `index.htm`, which is the shipped product.
+`doctor` must exit 0 after any change under `docs/`.
 
 ## Deployment
 
